@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – NUTRICORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css"/>
+  <link rel="stylesheet" href="/static/css/dashboard.css"/>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <!-- Nav -->
+  <nav class="top-nav glass-card">
+    <div class="nav-logo">
+      <span>🌿</span>
+      <span>NUTRICORE</span>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showSection('overview')">📊 Overview</button>
+      <button class="nav-tab" onclick="showSection('meals')">🍽️ Meal Plan</button>
+      <button class="nav-tab" onclick="showSection('grocery')">🛒 Grocery</button>
+      <button class="nav-tab" onclick="showSection('reminders')">🔔 Reminders</button>
+    </div>
+    <button class="new-plan-btn" onclick="window.location.href='/'">+ New Plan</button>
+  </nav>
+
+  <div class="dashboard-wrapper">
+
+    <!-- ══════════ OVERVIEW SECTION ══════════ -->
+    <section id="section-overview" class="dash-section active">
+
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🔥</div>
+          <div class="stat-body">
+            <div class="stat-val" id="stat-calories">—</div>
+            <div class="stat-label">Target Calories</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-body">
+            <div class="stat-val" id="stat-tdee">—</div>
+            <div class="stat-label">Daily Energy (TDEE)</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">📏</div>
+          <div class="stat-body">
+            <div class="stat-val" id="stat-bmi">—</div>
+            <div class="stat-label">BMI Index</div>
+          </div>
+        </div>
+        <div class="stat-card glass-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-body">
+            <div class="stat-val" id="stat-goal">—</div>
+            <div class="stat-label">Goal</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calorie Progress -->
+      <div class="glass-card progress-card">
+        <div class="progress-header">
+          <h3>📈 Weekly Calorie Overview</h3>
+          <span id="progress-label" class="progress-badge">0% of goal</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta">
+          <span>BMR: <strong id="meta-bmr">—</strong> kcal</span>
+          <span>TDEE: <strong id="meta-tdee">—</strong> kcal</span>
+          <span>Diet: <strong id="meta-diet">—</strong></span>
+          <span>Mood: <strong id="meta-mood">—</strong></span>
+        </div>
+      </div>
+
+      <!-- Today's meals quick view -->
+      <div class="glass-card today-card">
+        <h3>🌅 Today's Meals <span class="today-tag">Day 1</span></h3>
+        <div class="today-meals" id="today-meals">
+          <!-- filled by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ══════════ MEAL PLAN SECTION ══════════ -->
+    <section id="section-meals" class="dash-section">
+      <div class="section-heading">
+        <h2>🍽️ Your 7-Day Meal Plan</h2>
+        <p>Personalized to your goals and preferences</p>
+      </div>
+
+      <!-- Day selector -->
+      <div class="day-selector" id="day-selector">
+        <!-- filled by JS -->
+      </div>
+
+      <!-- Meal cards -->
+      <div id="meal-display" class="meal-display">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ══════════ GROCERY SECTION ══════════ -->
+    <section id="section-grocery" class="dash-section">
+      <div class="section-heading">
+        <h2>🛒 Grocery List</h2>
+        <p>Everything you need for the week — organized by category</p>
+      </div>
+
+      <div class="grocery-actions">
+        <button class="ghost-btn" onclick="checkAll()">✅ Check All</button>
+        <button class="ghost-btn" onclick="uncheckAll()">🔲 Uncheck All</button>
+        <span id="grocery-count" class="grocery-count-badge"></span>
+      </div>
+
+      <div class="grocery-grid" id="grocery-grid">
+        <!-- filled by JS -->
+      </div>
+    </section>
+
+    <!-- ══════════ REMINDERS SECTION ══════════ -->
+    <section id="section-reminders" class="dash-section">
+      <div class="section-heading">
+        <h2>🔔 Meal Reminders</h2>
+        <p>Stay on track with timely notifications</p>
+      </div>
+
+      <div class="reminders-grid" id="reminders-grid">
+        <div class="glass-card reminder-card">
+          <div class="reminder-icon">🌅</div>
+          <div class="reminder-info">
+            <div class="reminder-title">Breakfast</div>
+            <div class="reminder-time">8:00 AM</div>
+            <div class="reminder-meal" id="rem-breakfast">—</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleReminder(this, 'breakfast')"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="glass-card reminder-card">
+          <div class="reminder-icon">☀️</div>
+          <div class="reminder-info">
+            <div class="reminder-title">Lunch</div>
+            <div class="reminder-time">1:00 PM</div>
+            <div class="reminder-meal" id="rem-lunch">—</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleReminder(this, 'lunch')"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="glass-card reminder-card">
+          <div class="reminder-icon">🌆</div>
+          <div class="reminder-info">
+            <div class="reminder-title">Snack</div>
+            <div class="reminder-time">4:30 PM</div>
+            <div class="reminder-meal" id="rem-snack">—</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleReminder(this, 'snack')"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+        <div class="glass-card reminder-card">
+          <div class="reminder-icon">🌙</div>
+          <div class="reminder-info">
+            <div class="reminder-title">Dinner</div>
+            <div class="reminder-time">7:30 PM</div>
+            <div class="reminder-meal" id="rem-dinner">—</div>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" checked onchange="toggleReminder(this, 'dinner')"/>
+            <span class="toggle-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Reminder notification toast -->
+      <div id="reminder-toast" class="reminder-toast" style="display:none;">
+        <span id="toast-text"></span>
+      </div>
+
+      <!-- Active reminders list -->
+      <div class="glass-card reminder-status-card">
+        <h3>⏰ Scheduled Reminders</h3>
+        <div id="active-reminders" class="active-reminders-list">
+          <!-- filled by JS -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Loading overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-spinner-lg"></div>
+      <p>Loading your dashboard…</p>
+    </div>
+  </div>
+
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

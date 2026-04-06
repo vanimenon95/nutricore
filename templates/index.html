@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NUTRICORE – AI Smart Diet Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css"/>
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="page-wrapper">
+    <header class="hero-header">
+      <div class="logo"><span class="logo-icon">🌿</span><span class="logo-text">NUTRICORE</span></div>
+      <p class="tagline">AI-Powered Personalised Nutrition Intelligence</p>
+    </header>
+
+    <main class="form-container">
+      <div class="glass-card form-card">
+        <div class="form-header">
+          <h1>Build Your <span class="gradient-text">Perfect Plan</span></h1>
+          <p>Answer a few questions and we'll craft a fully personalised 7-day meal plan with recipes, macros, body analysis and more.</p>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-steps">
+            <span class="pstep active" data-step="1">Body</span>
+            <span class="pstep" data-step="2">Goals</span>
+            <span class="pstep" data-step="3">Lifestyle</span>
+            <span class="pstep" data-step="4">Health</span>
+            <span class="pstep" data-step="5">Preferences</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:20%"></div></div>
+        </div>
+
+        <!-- STEP 1: Body Stats -->
+        <div class="form-step active" id="step1">
+          <div class="section-label"><span class="step-badge">01</span> Your Body Stats</div>
+          <div class="input-row">
+            <div class="input-group">
+              <label>Age</label>
+              <div class="input-wrapper"><input type="number" id="age" placeholder="25" min="10" max="100"/><span class="input-unit">yrs</span></div>
+            </div>
+            <div class="input-group">
+              <label>Weight</label>
+              <div class="input-wrapper"><input type="number" id="weight" placeholder="70" min="30" max="250" step="0.1"/><span class="input-unit">kg</span></div>
+            </div>
+            <div class="input-group">
+              <label>Height</label>
+              <div class="input-wrapper"><input type="number" id="height" placeholder="170" min="100" max="250"/><span class="input-unit">cm</span></div>
+            </div>
+          </div>
+          <div class="radio-group">
+            <label class="section-sublabel">Gender</label>
+            <div class="radio-pills">
+              <label class="radio-pill"><input type="radio" name="gender" value="male" checked/><span>♂ Male</span></label>
+              <label class="radio-pill"><input type="radio" name="gender" value="female"/><span>♀ Female</span></label>
+            </div>
+          </div>
+          <div class="bmi-preview glass-mini" id="bmiPreview" style="display:none">
+            <span class="bmi-label">Live BMI Preview</span>
+            <span class="bmi-value" id="liveBmi">–</span>
+            <span class="bmi-cat" id="liveBmiCat">–</span>
+          </div>
+          <div class="step-nav"><button class="btn-next" onclick="goStep(2)">Next →</button></div>
+        </div>
+
+        <!-- STEP 2: Goals -->
+        <div class="form-step" id="step2">
+          <div class="section-label"><span class="step-badge">02</span> Diet & Goal</div>
+          <label class="section-sublabel">Diet Preference</label>
+          <div class="choice-cards">
+            <label class="choice-card"><input type="radio" name="diet_type" value="veg"/><div class="choice-content"><span class="choice-icon">🥗</span><span class="choice-title">Vegetarian</span><span class="choice-sub">Plant-based + dairy</span></div></label>
+            <label class="choice-card"><input type="radio" name="diet_type" value="non_veg" checked/><div class="choice-content"><span class="choice-icon">🍗</span><span class="choice-title">Non-Vegetarian</span><span class="choice-sub">All foods included</span></div></label>
+            <label class="choice-card"><input type="radio" name="diet_type" value="vegan"/><div class="choice-content"><span class="choice-icon">🌱</span><span class="choice-title">Vegan</span><span class="choice-sub">100% plant-based</span></div></label>
+          </div>
+          <label class="section-sublabel" style="margin-top:20px">Your Fitness Goal</label>
+          <div class="choice-cards goal-cards">
+            <label class="choice-card"><input type="radio" name="goal" value="weight_loss" checked/><div class="choice-content"><span class="choice-icon">🔥</span><span class="choice-title">Lose Weight</span><span class="choice-sub">-500 kcal deficit</span></div></label>
+            <label class="choice-card"><input type="radio" name="goal" value="muscle_gain"/><div class="choice-content"><span class="choice-icon">💪</span><span class="choice-title">Build Muscle</span><span class="choice-sub">+300 kcal surplus</span></div></label>
+            <label class="choice-card"><input type="radio" name="goal" value="maintain"/><div class="choice-content"><span class="choice-icon">⚖️</span><span class="choice-title">Maintain Weight</span><span class="choice-sub">TDEE balance</span></div></label>
+            <label class="choice-card"><input type="radio" name="goal" value="lean_bulk"/><div class="choice-content"><span class="choice-icon">📈</span><span class="choice-title">Lean Bulk</span><span class="choice-sub">+200 kcal lean gain</span></div></label>
+          </div>
+          <div class="step-nav"><button class="btn-prev" onclick="goStep(1)">← Back</button><button class="btn-next" onclick="goStep(3)">Next →</button></div>
+        </div>
+
+        <!-- STEP 3: Lifestyle -->
+        <div class="form-step" id="step3">
+          <div class="section-label"><span class="step-badge">03</span> Lifestyle & Activity</div>
+          <label class="section-sublabel">Activity Level</label>
+          <div class="choice-cards activity-cards">
+            <label class="choice-card"><input type="radio" name="activity_level" value="sedentary"/><div class="choice-content"><span class="choice-icon">🛋️</span><span class="choice-title">Sedentary</span><span class="choice-sub">Desk job, minimal movement</span></div></label>
+            <label class="choice-card"><input type="radio" name="activity_level" value="low"/><div class="choice-content"><span class="choice-icon">🚶</span><span class="choice-title">Light</span><span class="choice-sub">1-3 days exercise/week</span></div></label>
+            <label class="choice-card"><input type="radio" name="activity_level" value="moderate" checked/><div class="choice-content"><span class="choice-icon">🏃</span><span class="choice-title">Moderate</span><span class="choice-sub">3-5 days exercise/week</span></div></label>
+            <label class="choice-card"><input type="radio" name="activity_level" value="active"/><div class="choice-content"><span class="choice-icon">⚡</span><span class="choice-title">Active</span><span class="choice-sub">6-7 days hard training</span></div></label>
+            <label class="choice-card"><input type="radio" name="activity_level" value="very_active"/><div class="choice-content"><span class="choice-icon">🏋️</span><span class="choice-title">Very Active</span><span class="choice-sub">Athlete / physical job</span></div></label>
+          </div>
+          <div class="input-row" style="margin-top:20px">
+            <div class="input-group">
+              <label>Daily Water Intake</label>
+              <div class="input-wrapper"><input type="number" id="water_intake" placeholder="2.0" min="0" max="10" step="0.1"/><span class="input-unit">L</span></div>
+            </div>
+            <div class="input-group">
+              <label>Sleep per Night</label>
+              <div class="input-wrapper"><input type="number" id="sleep_hours" placeholder="7" min="3" max="12" step="0.5"/><span class="input-unit">hrs</span></div>
+            </div>
+          </div>
+          <label class="section-sublabel" style="margin-top:20px">Today's Mood / Energy</label>
+          <div class="choice-cards mood-cards">
+            <label class="choice-card"><input type="radio" name="mood" value="energetic" checked/><div class="choice-content"><span class="choice-icon">⚡</span><span class="choice-title">Energetic</span></div></label>
+            <label class="choice-card"><input type="radio" name="mood" value="happy"/><div class="choice-content"><span class="choice-icon">😊</span><span class="choice-title">Happy</span></div></label>
+            <label class="choice-card"><input type="radio" name="mood" value="stressed"/><div class="choice-content"><span class="choice-icon">😤</span><span class="choice-title">Stressed</span></div></label>
+            <label class="choice-card"><input type="radio" name="mood" value="tired"/><div class="choice-content"><span class="choice-icon">😴</span><span class="choice-title">Tired</span></div></label>
+          </div>
+          <div class="step-nav"><button class="btn-prev" onclick="goStep(2)">← Back</button><button class="btn-next" onclick="goStep(4)">Next →</button></div>
+        </div>
+
+        <!-- STEP 4: Health Conditions -->
+        <div class="form-step" id="step4">
+          <div class="section-label"><span class="step-badge">04</span> Health & Allergies</div>
+          <p class="step-desc">This helps us tailor your plan for safety and effectiveness.</p>
+          <label class="section-sublabel">Health Conditions (select all that apply)</label>
+          <div class="checkbox-grid">
+            <label class="check-pill"><input type="checkbox" name="health" value="diabetes"/><span>🩸 Diabetes</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="hypertension"/><span>💗 Hypertension</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="pcod"/><span>🔴 PCOD/PCOS</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="thyroid"/><span>🦋 Thyroid</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="cholesterol"/><span>⚠️ High Cholesterol</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="ibs"/><span>🫙 IBS/Gut Issues</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="lactose"/><span>🥛 Lactose Intolerance</span></label>
+            <label class="check-pill"><input type="checkbox" name="health" value="none" id="healthNone"/><span>✅ None</span></label>
+          </div>
+          <label class="section-sublabel" style="margin-top:20px">Food Allergies</label>
+          <div class="checkbox-grid">
+            <label class="check-pill"><input type="checkbox" name="allergy" value="gluten"/><span>🌾 Gluten</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="nuts"/><span>🥜 Tree Nuts</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="peanut"/><span>🥜 Peanuts</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="soy"/><span>🫘 Soy</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="shellfish"/><span>🦐 Shellfish</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="egg"/><span>🥚 Eggs</span></label>
+            <label class="check-pill"><input type="checkbox" name="allergy" value="none_a" id="allergyNone"/><span>✅ No Allergies</span></label>
+          </div>
+          <div class="step-nav"><button class="btn-prev" onclick="goStep(3)">← Back</button><button class="btn-next" onclick="goStep(5)">Next →</button></div>
+        </div>
+
+        <!-- STEP 5: Preferences -->
+        <div class="form-step" id="step5">
+          <div class="section-label"><span class="step-badge">05</span> Meal Preferences</div>
+          <label class="section-sublabel">Budget Level</label>
+          <div class="choice-cards">
+            <label class="choice-card"><input type="radio" name="budget" value="very_low"/><div class="choice-content"><span class="choice-icon">💰</span><span class="choice-title">Very Budget</span><span class="choice-sub">Under ₹100/meal</span></div></label>
+            <label class="choice-card"><input type="radio" name="budget" value="low"/><div class="choice-content"><span class="choice-icon">💰💰</span><span class="choice-title">Budget</span><span class="choice-sub">₹100–200/meal</span></div></label>
+            <label class="choice-card"><input type="radio" name="budget" value="medium" checked/><div class="choice-content"><span class="choice-icon">💰💰💰</span><span class="choice-title">Moderate</span><span class="choice-sub">₹200–350/meal</span></div></label>
+            <label class="choice-card"><input type="radio" name="budget" value="any"/><div class="choice-content"><span class="choice-icon">✨</span><span class="choice-title">No Limit</span><span class="choice-sub">Best options only</span></div></label>
+          </div>
+          <label class="section-sublabel" style="margin-top:20px">Cooking Effort</label>
+          <div class="choice-cards">
+            <label class="choice-card"><input type="radio" name="effort" value="easy"/><div class="choice-content"><span class="choice-icon">⚡</span><span class="choice-title">Easy</span><span class="choice-sub">Under 10 min prep</span></div></label>
+            <label class="choice-card"><input type="radio" name="effort" value="medium" checked/><div class="choice-content"><span class="choice-icon">🍳</span><span class="choice-title">Moderate</span><span class="choice-sub">Up to 30 min</span></div></label>
+            <label class="choice-card"><input type="radio" name="effort" value="any"/><div class="choice-content"><span class="choice-icon">👨‍🍳</span><span class="choice-title">Any</span><span class="choice-sub">All meals welcome</span></div></label>
+          </div>
+          <label class="section-sublabel" style="margin-top:20px">Cuisine Preference</label>
+          <div class="choice-cards cuisine-cards">
+            <label class="choice-card"><input type="radio" name="cuisine_pref" value="any" checked/><div class="choice-content"><span class="choice-icon">🌍</span><span class="choice-title">All Cuisines</span></div></label>
+            <label class="choice-card"><input type="radio" name="cuisine_pref" value="indian"/><div class="choice-content"><span class="choice-icon">🇮🇳</span><span class="choice-title">Indian</span></div></label>
+            <label class="choice-card"><input type="radio" name="cuisine_pref" value="asian"/><div class="choice-content"><span class="choice-icon">🥢</span><span class="choice-title">Asian</span></div></label>
+            <label class="choice-card"><input type="radio" name="cuisine_pref" value="western"/><div class="choice-content"><span class="choice-icon">🍽️</span><span class="choice-title">Western</span></div></label>
+          </div>
+          <div class="step-nav">
+            <button class="btn-prev" onclick="goStep(4)">← Back</button>
+            <button class="btn-generate" id="generateBtn" onclick="generatePlan()">
+              <span class="btn-icon">✨</span> Generate My Plan
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <p class="loading-text" id="loadingText">Analysing your body metrics…</p>
+        <div class="loading-steps">
+          <span class="lst" id="ls1">🧮 Calculating BMR & TDEE</span>
+          <span class="lst" id="ls2">🍽️ Matching meals to your profile</span>
+          <span class="lst" id="ls3">📋 Building 7-day plan</span>
+          <span class="lst" id="ls4">🛒 Compiling grocery list</span>
+          <span class="lst" id="ls5">💡 Generating body insights</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <section class="dashboard" id="dashboard" style="display:none">
+      <!-- Stats Bar -->
+      <div class="stats-bar" id="statsBar"></div>
+
+      <!-- Body Analysis Card -->
+      <div class="glass-card body-analysis-card" id="bodyAnalysisCard"></div>
+
+      <!-- Wellness Tips -->
+      <div class="wellness-tips-card glass-card" id="wellnessTips" style="display:none"></div>
+
+      <!-- Macro Ring Chart -->
+      <div class="glass-card macro-card" id="macroCard"></div>
+
+      <!-- Meal Plan -->
+      <div class="meal-plan-section" id="mealPlanSection"></div>
+
+      <!-- Grocery List -->
+      <div class="glass-card grocery-card" id="groceryCard"></div>
+    </section>
+  </div>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
